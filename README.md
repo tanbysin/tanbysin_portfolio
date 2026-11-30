@@ -49,10 +49,13 @@ Replace `public/resume.pdf` to update the CV.
 | `components/apps/*` | Each window's content |
 | `app/globals.css` | All styling; colour tokens at the top |
 
-## Deploy to tanbysin.com (Vercel, free)
+## Deploy to tanbysin.com (GitHub Pages, free)
 
-1. Push this folder to a GitHub repo (e.g. `tanbysin/portfolio`).
-2. On vercel.com → **Add New Project** → import the repo → Deploy (no settings needed).
-3. Project → **Settings → Domains** → add `tanbysin.com` and `www.tanbysin.com`.
-4. At your domain registrar, add the DNS records Vercel shows you
-   (usually an `A` record `@ → 76.76.21.21` and a `CNAME` `www → cname.vercel-dns.com`).
+Every push to `main` builds the static site (`out/`) and deploys it via `.github/workflows/deploy.yml`.
+
+One-time setup:
+
+1. Repo → **Settings → Pages** → Source: **GitHub Actions**; Custom domain: `tanbysin.com`.
+2. At the domain registrar, add four `A` records for `@` (`185.199.108.153`, `185.199.109.153`,
+   `185.199.110.153`, `185.199.111.153`) and a `CNAME` `www → tanbysin.github.io`.
+3. Once the DNS check passes, tick **Enforce HTTPS**.
