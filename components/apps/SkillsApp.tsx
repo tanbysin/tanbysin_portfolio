@@ -1,6 +1,6 @@
 "use client";
 
-import { education, ielts, skills } from "@/lib/data";
+import { education, skills } from "@/lib/data";
 
 export function SkillsApp() {
   return (
@@ -26,23 +26,6 @@ export function SkillsApp() {
           <span className="chip">Bangla · native</span>
           <span className="chip">English · fluent</span>
         </div>
-        <table className="ielts">
-          <caption>IELTS</caption>
-          <thead>
-            <tr>
-              {ielts.map((x) => (
-                <th key={x.k}>{x.k}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              {ielts.map((x) => (
-                <td key={x.k}>{x.v}</td>
-              ))}
-            </tr>
-          </tbody>
-        </table>
       </fieldset>
     </div>
   );

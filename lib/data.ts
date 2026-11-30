@@ -164,14 +164,6 @@ export const skills = [
   { group: "AI", color: "var(--butter)", items: ["Agentic AI with Claude Code", "GANs", "BanglaBERT"] },
 ];
 
-export const ielts = [
-  { k: "Listening", v: "8.0" },
-  { k: "Reading", v: "7.0" },
-  { k: "Speaking", v: "7.5" },
-  { k: "Writing", v: "6.0" },
-  { k: "Overall", v: "7.0" },
-];
-
 export const avatarLines = [
   "hiii! i'm tonny ✿",
   "double-click an icon to explore!",

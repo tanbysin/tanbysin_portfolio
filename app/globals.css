@@ -1176,36 +1176,6 @@ a {
   border-radius: 999px;
 }
 
-.ielts {
-  margin-top: 12px;
-  width: 100%;
-  border-collapse: collapse;
-  text-align: center;
-  font-size: 14px;
-}
-
-.ielts caption {
-  text-align: left;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.ielts th {
-  background: var(--lav);
-  font-weight: 500;
-}
-
-.ielts th,
-.ielts td {
-  border: 2px solid var(--ink);
-  padding: 4px;
-}
-
-.ielts td {
-  font-family: var(--font-mono);
-  font-size: 22px;
-}
-
 /* ---------- education ---------- */
 .edu {
   padding: 16px;
