@@ -19,14 +19,18 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        <h2>Experience</h2>
-        <ul>
-          {experience.map((e) => (
-            <li key={e.role + e.org}>
-              {e.role}, {e.org} ({e.when})
-            </li>
-          ))}
-        </ul>
+        {experience.length > 0 && (
+          <>
+            <h2>Experience</h2>
+            <ul>
+              {experience.map((e) => (
+                <li key={e.role + e.org}>
+                  {e.role}, {e.org} ({e.when})
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
         <h2>Education</h2>
         <ul>
           {education.map((e) => (

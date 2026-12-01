@@ -22,13 +22,28 @@ export default function AboutApp() {
           </button>
           <div className="about-name">
             <strong>{profile.nickname}</strong>
-            <span>● online · say hi!</span>
+            <span>● online</span>
           </div>
         </div>
         <ul className="about-facts">
           {profile.facts.map((f) => (
             <li key={f}>{f}</li>
           ))}
+        </ul>
+        <ul className="about-facts about-links" aria-label="Contact">
+          <li>
+            <a href={`mailto:${profile.email}`}>✉ {profile.email}</a>
+          </li>
+          <li>
+            <a href={profile.github} target="_blank" rel="noreferrer">
+              GitHub ↗
+            </a>
+          </li>
+          <li>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn ↗
+            </a>
+          </li>
         </ul>
       </div>
 
@@ -46,14 +61,6 @@ export default function AboutApp() {
           <ul>
             {profile.likes.map((l) => (
               <li key={l}>♡ {l}</li>
-            ))}
-          </ul>
-        </div>
-        <div className="mini-win alt">
-          <div className="mini-title">dislikes.exe</div>
-          <ul>
-            {profile.dislikes.map((l) => (
-              <li key={l}>✕ {l}</li>
             ))}
           </ul>
         </div>

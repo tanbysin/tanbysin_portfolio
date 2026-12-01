@@ -5,8 +5,8 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://tanbysin.com"),
   title: "Tanjina Akhter Tonny ✿ tanbysin",
   description:
-    "Portfolio of Tanjina Akhter Tonny — CSE graduate (University of Asia Pacific), backend developer and ML tinkerer from Dhaka. Built as a pastel retro desktop.",
-  keywords: ["Tanjina Akhter Tonny", "tanbysin", "portfolio", "backend developer", "Django", "BanglaBERT", "GAN", "Dhaka"],
+    "Portfolio of Tanjina Akhter Tonny — CSE graduate (University of Asia Pacific), web developer (TypeScript, React, Next.js) and creative designer from Dhaka. Built as a pastel retro desktop.",
+  keywords: ["Tanjina Akhter Tonny", "tanbysin", "portfolio", "web developer", "TypeScript", "React", "Next.js", "Dhaka"],
   authors: [{ name: "Tanjina Akhter Tonny", url: "https://tanbysin.com" }],
   openGraph: {
     title: "Tanjina Akhter Tonny ✿ tanbysin",

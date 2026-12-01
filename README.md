@@ -15,16 +15,13 @@ npm run build && npm start   # production build
 
 | Desktop icon   | What it opens |
 | -------------- | ------------- |
-| about_me.txt   | Notepad-style intro, profile card, likes.exe / dislikes.exe |
-| projects       | Explorer window — click a file to see project details (thesis is starred) |
+| about_me.txt   | Notepad-style intro, profile card, likes.exe |
+| projects       | Explorer window — click a file to see project details |
 | career.exe     | Experience timeline |
 | skills         | "Control Panel" of skills |
 | school.exe     | Education |
-| messenger      | Messenger-style contact window (Send opens the visitor's email app; nudge shakes the window) |
 | Paint          | Working paint app: pencil, brush, airbrush, eraser, fill bucket, heart/star stamps, save as PNG |
-| resume.pdf     | Embedded CV + download |
-| cola.exe       | "Cola Catch" mini-game: catch stars (+1) and hearts (+2), dodge bugs (3 lives). Every 10 points wins a cola; colas go in a fridge and "drink a cola" makes both avatars drink it. High score is saved in the browser |
-| tunes.exe      | Tiny chiptune player (WebAudio, no audio files) |
+| cola.exe       | "Cola Catch" mini-game: catch stars (+1) and hearts (+2), dodge bugs (3 lives). Every 10 points wins a cola; colas go in a fridge and "drink a cola" makes both avatars drink it. Pick between two players: tonny or a guy in a black tank top (`components/PixelGuy.tsx`). High score is saved in the browser |
 | Recycle Bin    | Jokes |
 
 Plus: boot screen, start menu, taskbar with clock, draggable / minimizable / maximizable windows,
@@ -37,7 +34,6 @@ Animations switch off automatically for visitors with "reduce motion" enabled. O
 ## Editing content
 
 Almost everything lives in **`lib/data.ts`** — bio, projects, experience, education, skills, links and the avatar's speech lines.
-Replace `public/resume.pdf` to update the CV.
 
 | File | Purpose |
 | ---- | ------- |

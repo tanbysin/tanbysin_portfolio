@@ -9,22 +9,29 @@ export const profile = {
   email: "tanjinaahkter@gmail.com",
   github: "https://github.com/tanbysin",
   linkedin: "https://www.linkedin.com/in/tanbysin",
-  resume: "/resume.pdf",
-  tagline: "backend dev · ML tinkerer · poster & pixel maker",
+  tagline: "web developer · creative designer",
   intro: [
-    "hi, i'm tonny! ✿ a Computer Science & Engineering graduate from the University of Asia Pacific (class of '25).",
-    "i build backends with Django REST Framework, and for my thesis i taught a conditional GAN to draw faces from Bangla text descriptions using BanglaBERT.",
-    "outside the terminal i design event posters, model things in Blender & Cinema 4D, take photos, and host events on stage.",
+    "Hi, I'm Tonny! ✿ I'm a Computer Science & Engineering graduate from the University of Asia Pacific (class of '25).",
+    "I code with TypeScript, React and Next.js.",
+    "Beyond code, I do graphic and motion design, create 3D work in Blender & Cinema 4D, and take photos.",
   ],
   facts: [
     "📍 Dhaka, Bangladesh",
-    "🎓 CSE @ UAP · CGPA 3.62",
-    "💻 backend + ML",
-    "🎤 club president & host",
-    "🌏 Bangla · English (IELTS 7.0)",
+    "🎓 CSE @ UAP",
+    "💻 TypeScript · React · Next.js",
+    "🌏 Bangla · English",
   ],
-  likes: ["blender renders", "poster design", "photography", "hosting events", "new creative tools", "clean APIs"],
-  dislikes: ["merge conflicts", "404s", "laggy renders", "mode collapse", "unlabeled data"],
+  likes: [
+    "3D rendering in Blender",
+    "graphic & motion design",
+    "photography",
+    "hosting events",
+    "exploring creative tools",
+    "clean APIs",
+    "playing video games",
+    "playing the guitar",
+    "dancing now and then",
+  ],
 };
 
 export type Project = {
@@ -39,17 +46,6 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-  {
-    id: "banglafacegen",
-    name: "BanglaFaceGen",
-    file: "banglafacegen.gan",
-    year: "2025",
-    kind: "Undergraduate thesis",
-    blurb:
-      "Facial image generation from Bangla text descriptions. You describe a face in Bangla, BanglaBERT turns the words into embeddings, and a conditional GAN draws the face.",
-    tags: ["Conditional GAN", "BanglaBERT", "Bangla NLP", "Computer vision"],
-    featured: true,
-  },
   {
     id: "vintique",
     name: "Vintique",
@@ -97,42 +93,17 @@ export const projects: Project[] = [
   },
 ];
 
-export const experience = [
-  {
-    role: "Backend Web Developer Intern",
-    org: "Eutropia IT",
-    when: "Jul 2025 – Oct 2025",
-    color: "var(--lav)",
-    points: [
-      "Contributed to the ez-bebsha e-commerce platform and its multi-theme template system.",
-      "Worked on internal projects built with Django REST Framework.",
-    ],
-  },
-  {
-    role: "President",
-    org: "Career Development Club, University of Asia Pacific",
-    when: "2023 – 2025",
-    color: "var(--pink)",
-    points: [
-      "Led club activities; organized a job fair and ideathon events.",
-      "Managed the team & partnerships, logistics and coordination.",
-    ],
-  },
-  {
-    role: "Host",
-    org: "Robotics Club, University of Asia Pacific",
-    when: "2024",
-    color: "var(--mint)",
-    points: ["Hosted Robo Expo; managed audience engagement & stage flow."],
-  },
-  {
-    role: "Host",
-    org: "Cultural Club, University of Asia Pacific",
-    when: "2022",
-    color: "var(--butter)",
-    points: ["Hosted a cultural competition event and kept the program running smoothly."],
-  },
-];
+export type Experience = {
+  role: string;
+  org: string;
+  when: string;
+  color: string;
+  points: string[];
+};
+
+// Add entries like:
+// { role: "Job title", org: "Company", when: "Jan 2026 – now", color: "var(--lav)", points: ["What you did."] },
+export const experience: Experience[] = [];
 
 export const education = [
   {
@@ -157,7 +128,7 @@ export const education = [
 
 export const skills = [
   { group: "Languages", color: "var(--lav)", items: ["C", "C++", "Java", "SQL", "Python", "TypeScript", "x86 Assembly"] },
-  { group: "Frameworks", color: "var(--pink)", items: ["Django", "Django REST Framework", "ReactJS", "OpenGL"] },
+  { group: "Frameworks", color: "var(--pink)", items: ["Django", "Django REST Framework", "ReactJS", "Next.js", "OpenGL"] },
   { group: "Software", color: "var(--mint)", items: ["VS Code", "Git", "MATLAB", "AutoCAD"] },
   { group: "Creative", color: "var(--peach)", items: ["Blender", "Maxon Cinema 4D", "Graphic design", "Photography"] },
   { group: "OS", color: "var(--sky)", items: ["Windows", "Linux (Ubuntu)", "macOS"] },
@@ -170,10 +141,7 @@ export const avatarLines = [
   "click anywhere & i'll walk there ♡",
   "psst… try the arrow keys!",
   "have you tried Paint yet? draw me something!",
-  "my thesis teaches a GAN to draw faces from Bangla text!",
-  "tunes.exe has chiptunes ♪",
   "win me a cola in cola_catch.exe 🥤",
   "poke me a few times… i dare you",
   "you can drag the stickers around!",
-  "want to work together? open Messenger ✉",
 ];

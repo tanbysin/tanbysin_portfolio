@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import PixelGirl, { buildGrid, ColaCan, PALETTE, type Expression } from "../PixelGirl";
+import PixelGuy, { buildGuyGrid, GUY_PALETTE } from "../PixelGuy";
 import { emit } from "@/lib/bus";
 
 // ---------------- config ----------------
@@ -17,6 +18,13 @@ const INK = "#4a3558";
 type Kind = "star" | "heart" | "bug" | "cola";
 type Item = { x: number; y: number; vy: number; kind: Kind; rot: number; spin: number };
 type Pop = { x: number; y: number; text: string; t: number; color: string };
+
+type Player = "girl" | "guy";
+const PLAYERS = {
+  girl: { name: "tonny", Sprite: PixelGirl, grid: buildGrid, palette: PALETTE },
+  guy: { name: "player 2", Sprite: PixelGuy, grid: buildGuyGrid, palette: GUY_PALETTE },
+};
+const PLAYER_IDS: Player[] = ["girl", "guy"];
 
 type Status = "ready" | "playing" | "over" | "drinking";
 
@@ -38,19 +46,19 @@ const store = {
 
 // ---------------- drawing helpers ----------------
 const spriteCache = new Map<string, HTMLCanvasElement>();
-function sprite(expr: Expression, frame: 0 | 1 | 2) {
-  const key = `${expr}-${frame}`;
+function sprite(player: Player, expr: Expression, frame: 0 | 1 | 2) {
+  const key = `${player}-${expr}-${frame}`;
   let c = spriteCache.get(key);
   if (c) return c;
   c = document.createElement("canvas");
   c.width = PW;
   c.height = PH;
   const x = c.getContext("2d")!;
-  buildGrid(frame, expr).forEach((row, y) => {
+  PLAYERS[player].grid(frame, expr).forEach((row, y) => {
     for (let i = 0; i < 16; i++) {
       const ch = row[i];
       if (!ch || ch === ".") continue;
-      x.fillStyle = PALETTE[ch];
+      x.fillStyle = PLAYERS[player].palette[ch];
       x.fillRect(i * PS, y * PS, PS, PS);
     }
   });
@@ -160,6 +168,7 @@ export default function GameApp() {
   const [final, setFinal] = useState({ score: 0, colas: 0, best: 0, newBest: false });
   const [fridge, setFridge] = useState(0);
   const [best, setBest] = useState(0);
+  const [player, setPlayer] = useState<Player>("girl");
 
   const g = useRef({
     x: GW / 2 - PW / 2,
@@ -182,7 +191,13 @@ export default function GameApp() {
   useEffect(() => {
     setBest(store.get("tonny-cola-best", 0));
     setFridge(store.get("tonny-cola-fridge", 0));
+    setPlayer(PLAYER_IDS[store.get("tonny-cola-player", 0)] ?? "girl");
   }, []);
+
+  const pick = (p: Player) => {
+    setPlayer(p);
+    store.set("tonny-cola-player", PLAYER_IDS.indexOf(p));
+  };
 
   // draw a static title frame
   const drawScene = useCallback((expr: Expression = "happy", frame: 0 | 1 | 2 = 0) => {
@@ -218,7 +233,7 @@ export default function GameApp() {
     c.fill();
     const blinkHurt = s.hurtUntil > s.t && Math.floor(s.t * 12) % 2 === 0;
     if (!blinkHurt) {
-      const spr = sprite(expr, frame);
+      const spr = sprite(player, expr, frame);
       c.save();
       if (s.facing < 0) {
         c.translate(s.x + PW, GROUND - PH);
@@ -227,7 +242,7 @@ export default function GameApp() {
       } else c.drawImage(spr, s.x, GROUND - PH);
       c.restore();
     }
-  }, []);
+  }, [player]);
 
   useEffect(() => {
     if (status === "ready") drawScene("happy");
@@ -329,8 +344,9 @@ export default function GameApp() {
               s.moodUntil = s.t + 1.2;
               s.pops.push({ x: s.x + PW / 2, y: py - 20, text: "🥤 cola earned!", t: 0, color: "#e8394a" });
             } else if (s.moodUntil < s.t) {
-              s.mood = "happy";
-              s.moodUntil = s.t + 0.4;
+              const winks = player === "guy" && it.kind === "heart";
+              s.mood = winks ? "wink" : "happy";
+              s.moodUntil = s.t + (winks ? 0.8 : 0.4);
             }
           }
           return false;
@@ -342,7 +358,15 @@ export default function GameApp() {
       // draw
       const moving = vx !== 0;
       const frame: 0 | 1 | 2 = moving ? ([1, 0, 2, 0] as const)[Math.floor(s.t * 8) % 4] : 0;
-      const expr: Expression = s.moodUntil > s.t ? s.mood : moving ? "neutral" : "happy";
+      let expr: Expression = s.moodUntil > s.t ? s.mood : moving ? "neutral" : "happy";
+      if (player === "guy" && s.moodUntil <= s.t) {
+        const bugClose = s.items.some(
+          (it) => it.kind === "bug" && Math.abs(it.x - (s.x + PW / 2)) < 45 && it.y > GROUND - PH - 80 && it.y < GROUND,
+        );
+        if (bugClose) expr = "surprised";
+        else if (s.t % 3 < 0.15) expr = "blink";
+        else if (!moving && s.score >= COLA_EVERY) expr = "smug";
+      }
       drawScene(expr, frame);
       c.strokeStyle = INK;
       c.lineWidth = 2;
@@ -405,7 +429,9 @@ export default function GameApp() {
         drawScene("dizzy");
         setStatus("over");
         emit("tonny-say", {
-          text: s.colas ? `game over! but i won ${s.colas} cola${s.colas > 1 ? "s" : ""} 🥤` : "noo, the bugs got me @_@",
+          text: s.colas
+            ? `game over! but ${player === "guy" ? "he" : "i"} won ${s.colas} cola${s.colas > 1 ? "s" : ""} 🥤`
+            : `noo, the bugs got ${player === "guy" ? "him" : "me"} @_@`,
           mood: s.colas ? "wink" : "dizzy",
         });
         return;
@@ -434,14 +460,14 @@ export default function GameApp() {
       window.removeEventListener("keyup", ku);
       s.left = s.right = false;
     };
-  }, [status, drawScene]);
+  }, [status, drawScene, player]);
 
   // space / enter to start
   useEffect(() => {
     if (status === "playing" || status === "drinking") return;
     const kd = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
-      if (t.tagName === "INPUT" || t.tagName === "TEXTAREA") return;
+      if (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.closest(".game-picker")) return;
       if (e.key === " " && canvas.current?.closest(".win.is-focused")) {
         e.preventDefault();
         start();
@@ -464,16 +490,23 @@ export default function GameApp() {
     setFridge(f);
     store.set("tonny-cola-fridge", f);
     setStatus("drinking");
-    emit("tonny-drink", { text: "*gulp gulp* 🥤" });
+    emit("tonny-drink", { text: player === "guy" ? "cheers! 🥤" : "*gulp gulp* 🥤" });
     setTimeout(() => setStatus("over"), 2800);
+  };
+
+  const changePlayer = () => {
+    g.current.hurtUntil = 0;
+    setStatus("ready");
   };
 
   const hold = (dir: "left" | "right", v: boolean) => {
     g.current[dir] = v;
   };
 
+  const Drinker = PLAYERS[player].Sprite;
+
   return (
-    <div className={`game ${status === "playing" ? "is-playing" : ""}`}>
+    <div className={`game ${status !== "ready" ? "in-session" : ""} ${status === "playing" ? "is-playing" : ""}`}>
       <div className="game-stage">
         <canvas
           ref={canvas}
@@ -498,6 +531,17 @@ export default function GameApp() {
                 every <b>{COLA_EVERY} points</b> = one cola 🥤
               </li>
             </ul>
+            <div className="game-picker" role="group" aria-label="Choose your player">
+              {PLAYER_IDS.map((id) => {
+                const { name, Sprite } = PLAYERS[id];
+                return (
+                  <button key={id} aria-pressed={player === id} onClick={() => pick(id)}>
+                    <Sprite scale={2} expression={player === id ? "happy" : "neutral"} />
+                    {name}
+                  </button>
+                );
+              })}
+            </div>
             <p className="game-controls">← → / A D, mouse or touch to move</p>
             <button className="btn98 big" onClick={start}>
               ▶ play
@@ -542,6 +586,9 @@ export default function GameApp() {
               <button className="btn98" onClick={start}>
                 ↻ play again
               </button>
+              <button className="btn98" onClick={changePlayer}>
+                change player
+              </button>
             </div>
           </div>
         )}
@@ -549,7 +596,7 @@ export default function GameApp() {
         {status === "drinking" && (
           <div className="game-overlay drinking">
             <div className="drink-scene">
-              <PixelGirl scale={6} expression="sip" />
+              <Drinker scale={6} expression="sip" />
               <span className="drink-can">
                 <ColaCan size={34} />
               </span>
