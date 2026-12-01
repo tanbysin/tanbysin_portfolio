@@ -54,6 +54,9 @@ export function ProjectsApp() {
 }
 
 export function ExperienceApp() {
+  if (experience.length === 0) {
+    return <p className="hint career-empty">✿ coming soon ✿</p>;
+  }
   return (
     <div className="career">
       {experience.map((e, i) => (

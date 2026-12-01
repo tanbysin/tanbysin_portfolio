@@ -96,8 +96,9 @@ type Props = {
   className?: string;
 };
 
-export default function PixelGirl({ scale = 4, frame = 0, expression = "neutral", className }: Props) {
-  const grid = buildGrid(frame, expression);
+type SpriteProps = { grid: string[]; palette: Record<string, string>; scale?: number; className?: string };
+
+export function PixelSprite({ grid, palette, scale = 4, className }: SpriteProps) {
   const w = 16;
   const h = grid.length;
   const rects: React.ReactElement[] = [];
@@ -105,7 +106,7 @@ export default function PixelGirl({ scale = 4, frame = 0, expression = "neutral"
     for (let x = 0; x < w; x++) {
       const c = row[x];
       if (!c || c === ".") continue;
-      rects.push(<rect key={`${x}-${y}`} x={x} y={y} width={1.02} height={1.02} fill={PALETTE[c]} />);
+      rects.push(<rect key={`${x}-${y}`} x={x} y={y} width={1.02} height={1.02} fill={palette[c]} />);
     }
   });
   return (
@@ -120,6 +121,10 @@ export default function PixelGirl({ scale = 4, frame = 0, expression = "neutral"
       {rects}
     </svg>
   );
+}
+
+export default function PixelGirl({ scale, frame = 0, expression = "neutral", className }: Props) {
+  return <PixelSprite grid={buildGrid(frame, expression)} palette={PALETTE} scale={scale} className={className} />;
 }
 
 // A generic red cola can (no brand marks) — used by the avatar and the game.

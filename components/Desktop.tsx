@@ -9,13 +9,12 @@ import { CursorTrail, Floaties, Stickers, Sparkle } from "./Decor";
 import AboutApp from "./apps/AboutApp";
 import { ExperienceApp, ProjectsApp } from "./apps/ProjectsApp";
 import { EducationApp, SkillsApp } from "./apps/SkillsApp";
-import ContactApp from "./apps/ContactApp";
 import PaintApp from "./apps/PaintApp";
-import { BinApp, ResumeApp, TunesApp } from "./apps/MiscApps";
+import { BinApp } from "./apps/MiscApps";
 import GameApp from "./apps/GameApp";
 import type { Expression } from "./PixelGirl";
 import { emit, on } from "@/lib/bus";
-import { profile } from "@/lib/data";
+import { profile, projects } from "@/lib/data";
 
 type AppDef = {
   id: string;
@@ -33,15 +32,12 @@ type AppDef = {
 
 const APPS: AppDef[] = [
   { id: "about", label: "about_me.txt", title: "about_me.txt - Notepad", icon: "about", w: 640, h: 540, menu: ["File", "Edit", "Format", "Help"], say: "that's me! hi hi ✿", render: () => <AboutApp /> },
-  { id: "projects", label: "projects", title: "C:\\tonny\\projects", icon: "projects", w: 700, h: 470, status: `${6} object(s)`, say: "my babies! the thesis is the starred one ★", render: () => <ProjectsApp /> },
+  { id: "projects", label: "projects", title: "C:\\tonny\\projects", icon: "projects", w: 700, h: 470, status: `${projects.length} object(s)`, say: "here are my projects ★", render: () => <ProjectsApp /> },
   { id: "experience", label: "career.exe", title: "career.exe", icon: "experience", w: 580, h: 520, say: "where i've worked & led ✦", render: () => <ExperienceApp /> },
   { id: "skills", label: "skills", title: "Control Panel - Skills", icon: "skills", w: 620, h: 540, say: "all my installed programs ♡", render: () => <SkillsApp /> },
   { id: "education", label: "school.exe", title: "school.exe", icon: "education", w: 600, h: 400, menu: [], say: "UAP class of 2025! 🎓", render: () => <EducationApp /> },
-  { id: "contact", label: "messenger", title: "tonny Messenger", icon: "contact", w: 700, h: 470, menu: ["File", "Contacts", "Actions", "Tools", "Help"], say: "come say hi! ✉", mood: "wink", render: () => <ContactApp /> },
   { id: "paint", label: "Paint", title: "untitled - Paint", icon: "paint", w: 820, h: 640, menu: ["File", "Edit", "View", "Image", "Colors", "Help"], say: "draw me something cute!", render: () => <PaintApp /> },
-  { id: "resume", label: "resume.pdf", title: "resume.pdf", icon: "resume", w: 720, h: 620, menu: [], say: "the serious version of me 📄", render: () => <ResumeApp /> },
   { id: "game", label: "cola.exe", title: "cola_catch.exe", icon: "game", w: 540, h: 520, menu: ["Game", "Help"], say: "ooh a game! win me a cola 🥤", mood: "love", render: () => <GameApp /> },
-  { id: "tunes", label: "tunes.exe", title: "tunes.exe", icon: "tunes", w: 380, h: 370, menu: [], say: "press play! ♪", render: () => <TunesApp /> },
   { id: "bin", label: "Recycle Bin", title: "Recycle Bin", icon: "bin", w: 520, h: 360, menu: ["File", "Edit", "View", "Help"], say: "don't look in there 🙈", mood: "surprised", render: () => <BinApp /> },
 ];
 
@@ -58,33 +54,43 @@ function Clock() {
   return <span className="clock">{now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</span>;
 }
 
+const PETALS = ["var(--pink-2)", "var(--peach)", "var(--butter)", "var(--mint)", "var(--lav)"];
+const BOOT_STEP_MS = 200;
+const BOOT_EXIT_MS = 650; // keep in sync with .boot.leaving in globals.css
+
 function Boot({ onDone }: { onDone: () => void }) {
-  const [pct, setPct] = useState(0);
+  const [step, setStep] = useState(0);
+  const [leaving, setLeaving] = useState(false);
+
+  // one petal per step, then a short pause in full bloom
   useEffect(() => {
-    const id = setInterval(() => setPct((p) => Math.min(100, p + 7 + Math.random() * 12)), 110);
-    return () => clearInterval(id);
-  }, []);
+    const bloomed = step > PETALS.length;
+    const t = setTimeout(() => (bloomed ? setLeaving(true) : setStep((n) => n + 1)), bloomed ? 450 : BOOT_STEP_MS);
+    return () => clearTimeout(t);
+  }, [step]);
+
   useEffect(() => {
-    if (pct >= 100) {
-      const t = setTimeout(onDone, 350);
-      return () => clearTimeout(t);
-    }
-  }, [pct, onDone]);
+    if (!leaving) return;
+    const t = setTimeout(onDone, BOOT_EXIT_MS);
+    return () => clearTimeout(t);
+  }, [leaving, onDone]);
+
   return (
-    <div className="boot" onClick={onDone} role="status" aria-label="Loading">
+    <div className={`boot ${leaving ? "leaving" : ""}`} onClick={() => setLeaving(true)} role="status" aria-label="Loading">
       <div className="boot-inner">
-        <PixelGirl scale={6} />
-        <div className="boot-logo">
-          tonny<span>OS</span>
-        </div>
-        <div className="boot-sub">starting up with extra sparkle…</div>
-        <div className="boot-bar">
-          {Array.from({ length: 16 }, (_, i) => (
-            <i key={i} className={i < (pct / 100) * 16 ? "on" : ""} />
+        <svg className="boot-flower" viewBox="0 0 100 100" aria-hidden="true">
+          {PETALS.map((color, i) => (
+            <g key={color} transform={`rotate(${i * 72} 50 50)`}>
+              <circle className="petal-bud" cx="50" cy="25" r="16" />
+              <circle className={`petal ${step > i ? "on" : ""}`} cx="50" cy="25" r="17" fill={color} />
+            </g>
           ))}
-        </div>
-        <div className="boot-skip">click to skip</div>
+          <circle className={`petal-core ${step > PETALS.length ? "on" : ""}`} cx="50" cy="50" r="13" />
+        </svg>
+        <div className="boot-logo">tonnyOS</div>
+        <div className="boot-sub">{profile.name}</div>
       </div>
+      <div className="boot-skip">click to skip</div>
     </div>
   );
 }
@@ -230,13 +236,6 @@ export default function Desktop() {
           ))}
         </div>
 
-        <div className="desk-note hand" aria-hidden="true">
-          <span className="note-title">✎ welcome.txt</span>
-          double-click the icons ✿<br />
-          click anywhere to walk me around<br />
-          arrow keys work too ♡
-        </div>
-
         <Stickers />
 
         {sparks.map((s) => (
@@ -319,9 +318,6 @@ export default function Desktop() {
           ))}
         </div>
         <div className="tray">
-          <button className="tray-btn" onClick={() => open("tunes")} aria-label="Open tunes">
-            ♪
-          </button>
           <span className="tray-heart">♥</span>
           <Clock />
         </div>

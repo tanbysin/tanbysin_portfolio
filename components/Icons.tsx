@@ -9,10 +9,7 @@ export type IconName =
   | "experience"
   | "education"
   | "skills"
-  | "contact"
   | "paint"
-  | "resume"
-  | "tunes"
   | "bin"
   | "game"
   | "folder";
@@ -63,13 +60,6 @@ const icons: Record<IconName, ReactElement> = {
       <path d="M24 15l1.6 3.8 4 .4-3 2.7.9 4-3.5-2.1-3.5 2.1.9-4-3-2.7 4-.4z" fill="#fff1a8" {...S} strokeWidth={1.6} />
     </>
   ),
-  contact: (
-    <>
-      <rect x="5" y="11" width="38" height="27" rx="3" fill="#ffc4dd" {...S} />
-      <path d="M5 13l19 14 19-14" fill="none" {...S} />
-      <path d="M24 40c-3-2.5-6.5-4-6.5-7a3 3 0 0 1 6.5-.8 3 3 0 0 1 6.5.8c0 3-3.5 4.5-6.5 7z" fill="#ff7eb0" {...S} strokeWidth={2} />
-    </>
-  ),
   paint: (
     <>
       <path d="M24 6C12 6 4 14 4 23c0 8 6 13 12 13 4 0 4-4 7-4 3 0 3 7 9 7 7 0 12-7 12-15C44 14 36 6 24 6z" fill="#fffaf3" {...S} />
@@ -79,26 +69,6 @@ const icons: Record<IconName, ReactElement> = {
       <circle cx="36" cy="25" r="3.2" fill="#ffe28a" {...S} strokeWidth={1.8} />
       <path d="M40 38 28 26" stroke="#4a3558" strokeWidth={5} strokeLinecap="round" />
       <path d="M40 38 30 28" stroke="#ffc4dd" strokeWidth={2} strokeLinecap="round" />
-    </>
-  ),
-  resume: (
-    <>
-      <path d="M11 5h20l8 8v30H11z" fill="#fffaf3" {...S} />
-      <path d="M31 5v8h8" fill="#cdb8ff" {...S} />
-      <rect x="14" y="27" width="22" height="10" rx="2" fill="#ff9ec7" {...S} strokeWidth={2} />
-      <text x="25" y="35" textAnchor="middle" fontSize="8" fontFamily="monospace" fontWeight="bold" fill="#4a3558">
-        CV
-      </text>
-      <path d="M17 13h9M17 18h15M17 22h12" {...S} strokeWidth={2} />
-    </>
-  ),
-  tunes: (
-    <>
-      <rect x="4" y="11" width="40" height="27" rx="4" fill="#bff0d4" {...S} />
-      <rect x="10" y="16" width="28" height="11" rx="5.5" fill="#fffaf3" {...S} strokeWidth={2} />
-      <circle cx="16" cy="21.5" r="3" fill="#ff9ec7" {...S} strokeWidth={1.8} />
-      <circle cx="32" cy="21.5" r="3" fill="#ff9ec7" {...S} strokeWidth={1.8} />
-      <path d="M13 38l3-6h16l3 6" fill="#8fe0b5" {...S} strokeWidth={2} />
     </>
   ),
   game: (
