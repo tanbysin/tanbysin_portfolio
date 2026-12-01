@@ -132,7 +132,6 @@ export const skills = [
   { group: "Software", color: "var(--mint)", items: ["VS Code", "Git", "MATLAB", "AutoCAD"] },
   { group: "Creative", color: "var(--peach)", items: ["Blender", "Maxon Cinema 4D", "Graphic design", "Photography"] },
   { group: "OS", color: "var(--sky)", items: ["Windows", "Linux (Ubuntu)", "macOS"] },
-  { group: "AI", color: "var(--butter)", items: ["Agentic AI with Claude Code", "GANs", "BanglaBERT"] },
 ];
 
 export const avatarLines = [
